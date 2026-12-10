@@ -1,303 +1,1365 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AllProjectsMaster</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  
-  <!-- Font Awesome CDN for social media icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<title>All Projects Master | Dashboard</title>
 
-  <!-- Bulma CSS Framework -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css" />
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
 
-  <style>
-    html, body {
-      height: 100%;
-      margin: 0;
-      font-family: 'Segoe UI', sans-serif;
-    }
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    /* Sidebar styling */
-    .sidebar {
-      background-color: #f5f5f5;
-      padding: 1rem;
-      border-right: 1px solid #ddd;
-      height: 100%;
-      overflow-y: auto;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    /* Project list item styles */
-    .project-list li {
-      padding: 0.5rem;
-      margin-bottom: 0.5rem;
-      background: #ffffff;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background 0.3s ease;
-    }
+<style>
+:root {
+  --primary: #6366f1;
+  --secondary: #8b5cf6;
+  --bg: #f4f6fc;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e5e7eb;
+}
 
-    .project-list li:hover {
-      background-color: #e8f0fe;
-      transform: scale(1.03);
-    }
+* {
+  box-sizing: border-box;
+}
 
-    /* Profile image styling */
-    .profile {
-      text-align: center;
-      margin-bottom: 1.5rem;
-    }
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: .4s;
+}
 
-    .profile img {
-      border-radius: 50%;
-      width: 100px;
-      height: 100px;
-      border: 3px solid #3273dc;
-      transition: transform 0.6s ease-in-out;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    }
+body.dark-mode {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --border: #334155;
+}
 
-    .profile img:hover {
-      transform: rotateY(360deg);
-    }
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
 
-    /* Iframe area initially hidden */
-    .iframe-container {
-      display: none;
-      height: 100%;
-      perspective: 1000px;
-    }
+/* SIDEBAR */
 
-    iframe {
-      width: 100%;
-      height: calc(100% - 3rem); /* leave space for title */
-      border: none;
-      transform: rotateY(0deg);
-      transition: transform 1s ease;
-    }
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  padding: 25px 18px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
 
-    /* Animation class */
-    .iframe-animate {
-      transform: rotateY(360deg);
-    }
+.brand {
+  text-align: center;
+  margin-bottom: 30px;
+}
 
-    /* Dark mode styles */
-    .dark-mode {
-      background: #121212;
-      color: #f0f0f0;
-    }
+.brand h2 {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--primary);
+}
 
-    .dark-mode .sidebar {
-      background: #1e1e1e;
-      border-right-color: #444;
-    }
+.brand p {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
 
-    .dark-mode .project-list li {
-      background: #2a2a2a;
-      color: #fff;
-    }
+.profile {
+  text-align: center;
+  margin-bottom: 25px;
+}
 
-    /* Responsive layout for mobile */
-    @media (max-width: 768px) {
-      .columns {
-        flex-direction: column;
-      }
+.profile img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--primary);
+  box-shadow: 0 5px 20px #6366f155;
+  transition: .5s;
+}
 
-      .sidebar {
-        border-right: none;
-        border-bottom: 1px solid #ddd;
-      }
+.profile img:hover {
+  transform: rotateY(360deg) scale(1.08);
+}
 
-      .profile img {
-        width: 80px;
-        height: 80px;
-      }
-    }
-
-    .project-title {
-  font-size: 1.5rem;
+.profile h3 {
   font-weight: 700;
-  background: linear-gradient(to right, #ff416c, #ff4b2b, #ff9a00, #00b09b);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
-  animation: glow 2s infinite alternate;
+  margin-top: 10px;
+  color: var(--text);
+}
+
+.profile p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.menu-label {
+  color: var(--muted) !important;
+}
+
+.menu-list a {
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 5px;
+  transition: .3s;
+}
+
+.menu-list a:hover,
+.menu-list a.active {
+  background: var(--primary);
+  color: white;
+  transform: translateX(5px);
+}
+
+.menu-list i {
+  width: 25px;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.social-icons a {
+  margin: 7px;
+  font-size: 19px;
+  color: var(--primary);
+  transition: .3s;
+}
+
+.social-icons a:hover {
+  transform: translateY(-5px);
+}
+
+/* MAIN CONTENT */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 25px;
+  overflow: hidden;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.topbar h1 {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.topbar p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.top-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.theme-btn {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+/* STAT CARDS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: var(--card);
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 5px 20px rgba(0,0,0,.03);
+  transition: .35s;
+  animation: slideUp .7s ease both;
+}
+
+.stat-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 30px #6366f122;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.stat-card h3 {
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.stat-card p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* PROJECT SECTION */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.project-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-tools .input,
+.project-tools .select select {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.add-btn {
+  background: linear-gradient(135deg, #6366f1, #9333ea);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.add-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px #6366f155;
+  color: white;
+}
+
+/* PROJECT CARDS */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: .4s;
+  animation: slideUp .6s ease both;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px #6366f122;
+}
+
+.card-banner {
+  height: 110px;
+  background: linear-gradient(135deg, #6366f1, #9333ea);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 38px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-banner::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  right: -35px;
+  top: -70px;
+}
+
+.card-content {
+  padding: 17px;
+}
+
+.card-content h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 7px;
+}
+
+.card-content p {
+  color: var(--muted);
+  font-size: 12px;
+  min-height: 35px;
+}
+
+.project-tag {
   display: inline-block;
+  padding: 4px 10px;
+  background: #6366f120;
+  color: var(--primary);
+  font-size: 10px;
+  border-radius: 20px;
+  margin: 10px 0;
 }
 
-@keyframes glow {
-  0% {
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+.card-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.card-actions button {
+  flex: 1;
+  font-size: 11px;
+  border: none;
+  border-radius: 7px;
+  padding: 9px 5px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.open-btn {
+  background: var(--primary);
+  color: white;
+}
+
+.edit-btn {
+  background: #f59e0b20;
+  color: #d97706;
+}
+
+.delete-btn {
+  background: #ef444420;
+  color: #ef4444;
+}
+
+.card-actions button:hover {
+  transform: scale(1.05);
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+  text-align: center;
+  padding: 60px 15px;
+  background: var(--card);
+  border-radius: 15px;
+  color: var(--muted);
+  display: none;
+}
+
+.empty-state i {
+  font-size: 45px;
+  margin-bottom: 15px;
+  color: var(--primary);
+}
+
+/* PROJECT VIEWER */
+
+.viewer {
+  display: none;
+  margin-top: 30px;
+  background: var(--card);
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  animation: slideUp .5s ease;
+}
+
+.viewer-header {
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.viewer-header h3 {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.viewer iframe {
+  width: 100%;
+  height: 650px;
+  border: none;
+  background: white;
+}
+
+.viewer-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* MODAL */
+
+.modal-card {
+  border-radius: 15px;
+  overflow: hidden;
+  width: 95%;
+  max-width: 500px;
+}
+
+.modal-card-head {
+  background: linear-gradient(135deg, #6366f1, #9333ea);
+}
+
+.modal-card-title {
+  color: white !important;
+  font-weight: 700;
+}
+
+.modal-card-body {
+  background: var(--card);
+  color: var(--text);
+}
+
+.modal-card-foot {
+  background: var(--card);
+}
+
+.modal-card-body .input,
+.modal-card-body .textarea,
+.modal-card-body .select select {
+  background: var(--bg);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.modal-card-body .label {
+  color: var(--text);
+}
+
+/* ANIMATION */
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
   }
-  100% {
-    text-shadow: 2px 2px 6px rgba(255, 153, 51, 0.8);
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-  </style>
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+  }
+
+  .sidebar .menu {
+    display: none;
+  }
+
+  .sidebar-footer {
+    margin-top: 15px;
+  }
+
+  .main {
+    padding: 17px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .topbar h1 {
+    font-size: 19px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-card h3 {
+    font-size: 22px;
+  }
+
+  .viewer iframe {
+    height: 450px;
+  }
+}
+</style>
 </head>
+
 <body>
 
-<!-- Layout: Two columns (Sidebar + Main area) -->
-<div class="columns is-gapless" style="height: 100vh;">
-  
-  <!-- Sidebar (Left Panel) -->
-  <div class="column is-one-quarter sidebar">
-    <!-- Profile Section -->
-    <div class="profile">
-      <img src="myprofile.jpeg" alt="Profile Thumbnail" />
-      <h5 class="title is-6 mt-2">Welcome, Yashwant 👋</h5>
-      <p class="content has-text-grey-dark is-size-7">
-        Trainer & Mentor with 6+ years of experience. Passionate about guiding learners.
-      </p>
-    </div>
+<div class="dashboard">
 
-    <!-- Theme Toggle Button -->
-    <div class="buttons is-centered mb-3">
-      <button class="button is-small is-warning" onclick="toggleDarkMode()">🌗 Toggle Theme</button>
-    </div>
+<!-- SIDEBAR -->
 
-    <!-- Search Bar -->
-    <div class="field">
-      <div class="control has-icons-left">
-        <input class="input is-small" type="text" placeholder="Search Projects..." onkeyup="searchProjects(this.value)">
-        <span class="icon is-small is-left">🔍</span>
-      </div>
-    </div>
+<aside class="sidebar">
 
-   
-    <!-- Project List -->
-    <h3 class="title is-5 has-text-primary mt-4">📁 My Projects</h3>
-    <ul class="project-list">
-      <li onclick="loadProject('https://fullstacktrainer.netlify.app/', 'Full Stack Trainer')">
-        1. Full Stack Trainer 
-        <span class="tag is-info is-light is-pulled-right">Template</span>
+  <div class="brand">
+    <h2><i class="fas fa-layer-group"></i> ProjectMaster</h2>
+    <p>ADMIN DASHBOARD</p>
+  </div>
+
+  <div class="profile">
+    <img src="myprofile.jpeg" alt="Profile">
+    <h3>Welcome, Yashwant 👋</h3>
+    <p>Full Stack Trainer & Developer</p>
+    <span class="tag is-success is-light mt-2">● Online</span>
+  </div>
+
+  <div class="menu">
+    <p class="menu-label">MAIN MENU</p>
+
+    <ul class="menu-list">
+      <li>
+        <a href="#dashboard" class="active">
+          <i class="fas fa-chart-pie"></i> Dashboard
+        </a>
       </li>
-      <li onclick="loadProject('https://yashtech.vercel.app/', 'Yashtech')">
-        2. Yashtech
-        <span class="tag is-success is-light is-pulled-right">Web Design</span>
+      <li>
+        <a href="#projects">
+          <i class="fas fa-folder-open"></i> All Projects
+        </a>
       </li>
-      <li onclick="loadProject('https://paino-sigma.vercel.app', 'Paino')">
-        3. Paino
-        <span class="tag is-warning is-light is-pulled-right">Web Design</span>
+      <li>
+        <a href="#viewer">
+          <i class="fas fa-desktop"></i> Project Viewer
+        </a>
       </li>
-      <li onclick="loadProject('https://jsexpense.vercel.app/', 'Expense')">
-        4. Expense 
-        <span class="tag is-danger is-light is-pulled-right">Web Design</span>
-      </li>
-      <li onclick="loadProject('https://myinformation-chi.vercel.app/', 'Information')">
-        5. Information 
-        <span class="tag is-link is-light is-pulled-right">Web Design</span>
+      <li>
+        <a href="javascript:void(0)" onclick="openAddModal()">
+          <i class="fas fa-plus-circle"></i> Add Project
+        </a>
       </li>
     </ul>
 
-    <!-- Footer Info -->
-    <footer class="has-text-centered mt-5 is-size-7">
-      📦 Total Projects: 5 | Last Updated: April 2025
-      <!-- Social Icons -->
-    <div class="buttons is-centered">
-        <a href="https://facebook.com" class="button is-small is-link is-light" target="_blank" title="Facebook">
-          <span class="icon"><i class="fab fa-facebook-f"></i></span>
+    <p class="menu-label mt-5">SETTINGS</p>
+
+    <ul class="menu-list">
+      <li>
+        <a href="javascript:void(0)" onclick="toggleDarkMode()">
+          <i class="fas fa-moon"></i> Change Theme
         </a>
-        <a href="https://instagram.com" class="button is-small is-danger is-light" target="_blank" title="Instagram">
-          <span class="icon"><i class="fab fa-instagram"></i></span>
-        </a>
-        <a href="https://wa.me/your-number" class="button is-small is-success is-light" target="_blank" title="WhatsApp">
-          <span class="icon"><i class="fab fa-whatsapp"></i></span>
-        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="sidebar-footer">
+    <p>Connect With Me</p>
+
+    <div class="social-icons">
+      <a href="https://github.com/" target="_blank">
+        <i class="fab fa-github"></i>
+      </a>
+      <a href="https://linkedin.com/" target="_blank">
+        <i class="fab fa-linkedin"></i>
+      </a>
+      <a href="https://instagram.com/" target="_blank">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://wa.me/your-number" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+    </div>
+
+    <p>© 2026 ProjectMaster</p>
+  </div>
+
+</aside>
+
+<!-- MAIN DASHBOARD -->
+
+<main class="main" id="dashboard">
+
+  <div class="topbar">
+    <div>
+      <h1>Dashboard Overview 🚀</h1>
+      <p>Manage and explore all your web development projects.</p>
+    </div>
+
+    <div class="top-actions">
+      <button class="theme-btn" onclick="toggleDarkMode()">
+        <i class="fas fa-moon"></i>
+      </button>
+
+      <button class="add-btn" onclick="openAddModal()">
+        <i class="fas fa-plus"></i> Add Project
+      </button>
+    </div>
+  </div>
+
+  <!-- STATISTICS -->
+
+  <div class="stats">
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#6366f1">
+        <i class="fas fa-folder"></i>
       </div>
-    </footer>
+      <h3 id="totalProjects">0</h3>
+      <p>Total Projects</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#10b981">
+        <i class="fas fa-layer-group"></i>
+      </div>
+      <h3 id="totalCategories">0</h3>
+      <p>Categories</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#f59e0b">
+        <i class="fas fa-eye"></i>
+      </div>
+      <h3 id="totalViews">0</h3>
+      <p>Project Opens</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#ec4899">
+        <i class="fas fa-code"></i>
+      </div>
+      <h3 id="activeProjects">0</h3>
+      <p>Available Projects</p>
+    </div>
+
   </div>
 
-  <!-- Main Content Area (Right Panel) -->
-  <div id="iframeContainer" class="column iframe-container">
-    <!-- This title updates dynamically with project name -->
-    <h2 id="projectTitle" class="title is-4 has-text-centered mt-4"></h2>
+  <!-- PROJECT SECTION -->
 
-    <!-- Project display area (iframe) -->
-    <iframe id="projectFrame"></iframe>
-  </div>
+  <section id="projects">
+
+    <div class="section-heading">
+
+      <div>
+        <h2><i class="fas fa-folder-open"></i> My Projects</h2>
+        <p style="color:var(--muted);font-size:12px">
+          All your projects in one place.
+        </p>
+      </div>
+
+      <div class="project-tools">
+
+        <input
+          type="text"
+          class="input is-small"
+          id="searchInput"
+          placeholder="Search projects..."
+          style="width:180px"
+        >
+
+        <div class="select is-small">
+          <select id="categoryFilter">
+            <option value="All">All Categories</option>
+          </select>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="project-grid" id="projectGrid"></div>
+
+    <div class="empty-state" id="emptyState">
+      <i class="fas fa-folder-open"></i>
+      <h3 class="title is-5">No Projects Found</h3>
+      <p>Try another search or add a new project.</p>
+    </div>
+
+  </section>
+
+  <!-- PROJECT VIEWER -->
+
+  <section class="viewer" id="viewer">
+
+    <div class="viewer-header">
+
+      <h3 id="viewerTitle">
+        <i class="fas fa-desktop"></i> Project Viewer
+      </h3>
+
+      <div class="viewer-actions">
+        <button class="button is-small is-link" onclick="openExternal()">
+          <i class="fas fa-external-link-alt"></i>&nbsp; New Tab
+        </button>
+
+        <button class="button is-small is-danger" onclick="closeViewer()">
+          <i class="fas fa-times"></i>&nbsp; Close
+        </button>
+      </div>
+
+    </div>
+
+    <iframe id="projectFrame"
+      title="Project Preview"
+      loading="lazy">
+    </iframe>
+
+  </section>
+
+</main>
+
 </div>
 
-<!-- Modal (Popup for project info) -->
+<!-- ADD / EDIT PROJECT MODAL -->
+
 <div class="modal" id="projectModal">
-  <div class="modal-background"></div>
+
+  <div class="modal-background" onclick="closeModal()"></div>
+
   <div class="modal-card">
-    <header class="modal-card-head has-background-primary">
-      <p class="modal-card-title has-text-white">😊 Project Opened</p>
-      <button class="delete" aria-label="close" onclick="closeModal()"></button>
+
+    <header class="modal-card-head">
+      <p class="modal-card-title" id="modalHeading">
+        <i class="fas fa-plus-circle"></i> Add New Project
+      </p>
+      <button class="delete" onclick="closeModal()"></button>
     </header>
+
     <section class="modal-card-body">
-      <p id="modalText"></p>
+
+      <form id="projectForm">
+
+        <div class="field">
+          <label class="label">Project Name *</label>
+          <div class="control">
+            <input class="input" type="text"
+              id="projectName"
+              placeholder="Enter project name"
+              required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label">Project URL *</label>
+          <div class="control">
+            <input class="input" type="url"
+              id="projectURL"
+              placeholder="https://example.com"
+              required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label">Category *</label>
+          <div class="control select is-fullwidth">
+            <select id="projectCategory" required>
+              <option value="">Select Category</option>
+              <option>Web Design</option>
+              <option>Frontend Development</option>
+              <option>Backend Development</option>
+              <option>Full Stack</option>
+              <option>Java Projects</option>
+              <option>Python Projects</option>
+              <option>College Projects</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label">Description</label>
+          <textarea class="textarea"
+            id="projectDescription"
+            placeholder="Enter project description"
+            rows="3"></textarea>
+        </div>
+
+        <input type="hidden" id="editProjectId">
+
+        <div class="field mt-4">
+          <button type="submit" class="button is-link is-fullwidth">
+            <i class="fas fa-save"></i>&nbsp;
+            Save Project
+          </button>
+        </div>
+
+      </form>
+
     </section>
-    <footer class="modal-card-foot">
-      <button class="button is-link" onclick="closeModal()">OK</button>
-    </footer>
+
   </div>
+
 </div>
 
-<!-- Sound Effect -->
-<audio id="clickSound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_cbe27b8e70.mp3" preload="auto"></audio>
+<!-- JAVASCRIPT -->
 
-<!-- JavaScript -->
 <script>
-  // Show welcome message only on first visit
-  window.onload = () => {
-    if (!localStorage.getItem('visited')) {
-      alert("👋 Welcome , Yashwant Ghole");
-      localStorage.setItem('visited', 'true');
-    }
-  };
 
-  // Load selected project into iframe
-  function loadProject(url, projectName) {
-    const iframe = document.getElementById('projectFrame');
-    const container = document.getElementById('iframeContainer');
-    const title = document.getElementById('projectTitle');
-    const sound = document.getElementById('clickSound');
+// DEFAULT PROJECTS
 
-    // Reset animation
-    iframe.classList.remove("iframe-animate");
-    void iframe.offsetWidth; // trigger reflow
-    iframe.classList.add("iframe-animate");
+const defaultProjects = [
 
-    // Show iframe and set content
-    iframe.src = url;
-    container.style.display = 'block';
+  {
+    id: 1,
+    name: "Full Stack Trainer",
+    url: "https://fullstacktrainer.netlify.app/",
+    category: "Template",
+    description: "Full Stack Trainer portfolio and learning website."
+  },
 
-    // Update project title dynamically
-    title.innerHTML = `<span class="project-title">📌 ${projectName}</span>`;
+  {
+    id: 2,
+    name: "Yashtech",
+    url: "https://yashtech.vercel.app/",
+    category: "Web Design",
+    description: "Professional web design project."
+  },
 
-    // Modal popup message
-    document.getElementById('modalText').innerHTML = `
-      You opened: <strong>${projectName}</strong><br><br>
-      <a href="${url}" target="_blank">🔗 Open in New Tab</a>
+  {
+    id: 3,
+    name: "Paino",
+    url: "https://paino-sigma.vercel.app/",
+    category: "Web Design",
+    description: "Interactive web design project."
+  },
+
+  {
+    id: 4,
+    name: "Expense",
+    url: "https://jsexpense.vercel.app/",
+    category: "Frontend Development",
+    description: "Expense management application."
+  },
+
+  {
+    id: 5,
+    name: "Information",
+    url: "https://myinformation-chi.vercel.app/",
+    category: "Web Design",
+    description: "Personal information website."
+  }
+
+];
+
+// LOAD LOCAL STORAGE
+
+let projects = JSON.parse(
+  localStorage.getItem("allProjects")
+);
+
+if (!Array.isArray(projects)) {
+  projects = defaultProjects;
+  saveProjects();
+}
+
+let projectViews = Number(
+  localStorage.getItem("projectViews") || 0
+);
+
+let currentURL = "";
+
+// SAVE PROJECTS
+
+function saveProjects() {
+  localStorage.setItem(
+    "allProjects",
+    JSON.stringify(projects)
+  );
+}
+
+// SAFE HTML TEXT
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+// VALIDATE URL
+
+function validURL(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+// RENDER PROJECTS
+
+function renderProjects() {
+
+  const grid = document.getElementById("projectGrid");
+
+  const search = document.getElementById("searchInput")
+    .value.toLowerCase();
+
+  const category = document.getElementById("categoryFilter")
+    .value;
+
+  grid.innerHTML = "";
+
+  const filtered = projects.filter(project => {
+
+    const matchSearch =
+      project.name.toLowerCase().includes(search) ||
+      project.category.toLowerCase().includes(search) ||
+      project.description.toLowerCase().includes(search);
+
+    const matchCategory =
+      category === "All" ||
+      project.category === category;
+
+    return matchSearch && matchCategory;
+
+  });
+
+  filtered.forEach((project, index) => {
+
+    const card = document.createElement("div");
+
+    card.className = "project-card";
+    card.style.animationDelay = `${index * 0.08}s`;
+
+    card.innerHTML = `
+
+      <div class="card-banner">
+        <i class="fas fa-code"></i>
+      </div>
+
+      <div class="card-content">
+
+        <h3>${escapeHTML(project.name)}</h3>
+
+        <p>${escapeHTML(project.description)}</p>
+
+        <span class="project-tag">
+          ${escapeHTML(project.category)}
+        </span>
+
+        <div class="card-actions">
+
+          <button class="open-btn"
+            onclick="loadProject(${project.id})">
+            <i class="fas fa-eye"></i> Open
+          </button>
+
+          <button class="edit-btn"
+            onclick="editProject(${project.id})">
+            <i class="fas fa-edit"></i> Edit
+          </button>
+
+          <button class="delete-btn"
+            onclick="deleteProject(${project.id})">
+            <i class="fas fa-trash"></i> Delete
+          </button>
+
+        </div>
+
+      </div>
     `;
-    document.getElementById('projectModal').classList.add("is-active");
 
-    // Play click sound
-    sound.play();
+    grid.appendChild(card);
+
+  });
+
+  document.getElementById("emptyState").style.display =
+    filtered.length === 0 ? "block" : "none";
+
+  updateStats();
+  updateCategories();
+
+}
+
+// UPDATE DASHBOARD STATISTICS
+
+function updateStats() {
+
+  document.getElementById("totalProjects").textContent =
+    projects.length;
+
+  document.getElementById("totalCategories").textContent =
+    new Set(projects.map(p => p.category)).size;
+
+  document.getElementById("totalViews").textContent =
+    projectViews;
+
+  document.getElementById("activeProjects").textContent =
+    projects.length;
+
+}
+
+// UPDATE CATEGORY FILTER
+
+function updateCategories() {
+
+  const filter = document.getElementById("categoryFilter");
+  const current = filter.value || "All";
+
+  const categories = [
+    ...new Set(projects.map(p => p.category))
+  ];
+
+  filter.innerHTML = '<option value="All">All Categories</option>';
+
+  categories.forEach(category => {
+
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = category;
+
+    filter.appendChild(option);
+
+  });
+
+  filter.value = categories.includes(current) ? current : "All";
+
+}
+
+// OPEN ADD MODAL
+
+function openAddModal() {
+
+  document.getElementById("projectForm").reset();
+
+  document.getElementById("editProjectId").value = "";
+
+  document.getElementById("modalHeading").innerHTML =
+    '<i class="fas fa-plus-circle"></i> Add New Project';
+
+  document.getElementById("projectModal")
+    .classList.add("is-active");
+
+}
+
+// CLOSE MODAL
+
+function closeModal() {
+
+  document.getElementById("projectModal")
+    .classList.remove("is-active");
+
+}
+
+// ADD / UPDATE PROJECT
+
+document.getElementById("projectForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const id = document.getElementById("editProjectId").value;
+
+  const name = document.getElementById("projectName")
+    .value.trim();
+
+  const url = document.getElementById("projectURL")
+    .value.trim();
+
+  const category = document.getElementById("projectCategory")
+    .value;
+
+  const description = document.getElementById("projectDescription")
+    .value.trim();
+
+  if (!validURL(url)) {
+    alert("Please enter a valid HTTP or HTTPS project URL.");
+    return;
   }
 
-  // Close modal window
-  function closeModal() {
-    document.getElementById('projectModal').classList.remove("is-active");
+  const duplicate = projects.some(project =>
+    project.url.toLowerCase() === url.toLowerCase() &&
+    String(project.id) !== id
+  );
+
+  if (duplicate) {
+    alert("This project URL already exists!");
+    return;
   }
 
-  // Toggle dark/light theme
-  function toggleDarkMode() {
-    document.body.classList.toggle("dark-mode");
-  }
+  if (id) {
 
-  // Filter/search project list
-  function searchProjects(query) {
-    const items = document.querySelectorAll('.project-list li');
-    items.forEach(item => {
-      const match = item.textContent.toLowerCase().includes(query.toLowerCase());
-      item.style.display = match ? '' : 'none';
+    const index = projects.findIndex(
+      project => String(project.id) === id
+    );
+
+    if (index !== -1) {
+
+      projects[index] = {
+        ...projects[index],
+        name,
+        url,
+        category,
+        description
+      };
+
+    }
+
+    alert("Project Updated Successfully! 🎉");
+
+  } else {
+
+    projects.push({
+
+      id: Date.now(),
+
+      name,
+      url,
+      category,
+      description
+
     });
+
+    alert("New Project Added Successfully! 🚀");
+
   }
+
+  saveProjects();
+
+  closeModal();
+
+  renderProjects();
+
+});
+
+// EDIT PROJECT
+
+function editProject(id) {
+
+  const project = projects.find(p => p.id === id);
+
+  if (!project) return;
+
+  document.getElementById("projectName").value =
+    project.name;
+
+  document.getElementById("projectURL").value =
+    project.url;
+
+  document.getElementById("projectCategory").value =
+    project.category;
+
+  document.getElementById("projectDescription").value =
+    project.description;
+
+  document.getElementById("editProjectId").value =
+    project.id;
+
+  document.getElementById("modalHeading").innerHTML =
+    '<i class="fas fa-edit"></i> Edit Project';
+
+  document.getElementById("projectModal")
+    .classList.add("is-active");
+
+}
+
+// DELETE PROJECT
+
+function deleteProject(id) {
+
+  const project = projects.find(p => p.id === id);
+
+  if (!project) return;
+
+  if (confirm(`Are you sure you want to delete ${project.name}?`)) {
+
+    projects = projects.filter(p => p.id !== id);
+
+    saveProjects();
+
+    renderProjects();
+
+    alert("Project Deleted Successfully!");
+
+  }
+
+}
+
+// OPEN PROJECT IN VIEWER
+
+function loadProject(id) {
+
+  const project = projects.find(p => p.id === id);
+
+  if (!project) return;
+
+  currentURL = project.url;
+
+  document.getElementById("viewerTitle").textContent =
+    "📌 " + project.name;
+
+  document.getElementById("projectFrame").src =
+    project.url;
+
+  const viewer = document.getElementById("viewer");
+
+  viewer.style.display = "block";
+
+  projectViews++;
+
+  localStorage.setItem("projectViews", projectViews);
+
+  updateStats();
+
+  viewer.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+}
+
+// OPEN EXTERNAL TAB
+
+function openExternal() {
+
+  if (currentURL) {
+    window.open(currentURL, "_blank", "noopener");
+  }
+
+}
+
+// CLOSE VIEWER
+
+function closeViewer() {
+
+  document.getElementById("viewer").style.display =
+    "none";
+
+  document.getElementById("projectFrame").src = "about:blank";
+
+  currentURL = "";
+
+}
+
+// SEARCH
+
+document.getElementById("searchInput")
+.addEventListener("input", renderProjects);
+
+// FILTER
+
+document.getElementById("categoryFilter")
+.addEventListener("change", renderProjects);
+
+// DARK MODE
+
+function toggleDarkMode() {
+
+  document.body.classList.toggle("dark-mode");
+
+  localStorage.setItem(
+    "dashboardTheme",
+    document.body.classList.contains("dark-mode")
+      ? "dark"
+      : "light"
+  );
+
+}
+
+// RESTORE THEME
+
+if (localStorage.getItem("dashboardTheme") === "dark") {
+  document.body.classList.add("dark-mode");
+}
+
+// FIRST VISIT
+
+window.addEventListener("load", function() {
+
+  if (!localStorage.getItem("visited")) {
+
+    alert("Welcome to ProjectMaster Dashboard! 👋");
+
+    localStorage.setItem("visited", "true");
+
+  }
+
+});
+
+// INITIALIZE DASHBOARD
+
+renderProjects();
+
 </script>
 
 </body>
